@@ -37,6 +37,11 @@ class Settings:
             return max(lower, min(upper, value))
         theme = data.get('theme')
         match = data.get('match')
+        if isinstance(match, str):
+            try:
+                match.encode('utf-8')
+            except UnicodeEncodeError:
+                match = defaults.match
         background = data.get('background')
         return cls(
             match=match.strip() if isinstance(match, str) and match.strip() else defaults.match,
@@ -71,7 +76,7 @@ class Store:
         try:
             data = json.loads(raw.decode('utf-8'))
             return Settings.from_dict(data)
-        except (ValueError, TypeError, OverflowError):
+        except (ValueError, TypeError, OverflowError, RecursionError):
             self.backup = self.path.with_name(self.path.name + '.invalid-' + uuid.uuid4().hex)
             shutil.copy2(self.path, self.backup)
             settings = Settings()
