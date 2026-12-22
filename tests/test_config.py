@@ -28,12 +28,21 @@ class Configuration(unittest.TestCase):
             self.assertEqual(list(store.path.parent.glob('*.tmp')), [])
 
     def test_corruption_preserves_bytes(self):
-        for raw in (b'{broken', b'[]', b'null', b'\xff\xfe\xff'):
+        for raw in (b'{broken', b'[]', b'null', b'[' * 10000 + b']' * 10000, b'\xff\xfe\xff'):
             with self.subTest(raw=raw), tempfile.TemporaryDirectory() as temporary:
                 store = Store(Path(temporary) / 'config.json'); store.path.write_bytes(raw)
                 self.assertEqual(store.load(), Settings())
                 self.assertEqual(store.backup.read_bytes(), raw)
                 self.assertEqual(json.loads(store.path.read_text()), asdict(Settings()))
+
+    def test_unpaired_surrogate_does_not_break_later_saves(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            store = Store(Path(temporary) / 'config.json')
+            store.path.write_bytes(br'{"match":"\ud800","theme":"orbit"}')
+            settings = store.load()
+            self.assertEqual(settings.match, Settings().match)
+            self.assertEqual(settings.theme, 'orbit')
+            self.assertEqual(store.save(settings), settings)
 
     def test_backup_failure_never_overwrites(self):
         with tempfile.TemporaryDirectory() as temporary:
