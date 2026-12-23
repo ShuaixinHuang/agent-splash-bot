@@ -16,35 +16,15 @@ Animated splash screens and translucent backgrounds for AI agent desktop apps,<b
 
 </div>
 
-<p align="center">
-  <img src="docs/media/showcase.gif" alt="Animated showcase of agent splash screens and translucent window backgrounds" width="900">
-</p>
-
-<p align="center"><sub>Real footage. Inline animated previews. Three different moods for your agent workspace.</sub></p>
-
 ## Showcase
 
-<table>
-  <tr>
-    <th width="33%">01 · Warm amber</th>
-    <th width="33%">02 · Electric violet</th>
-    <th width="33%">03 · Celestial wings</th>
-  </tr>
-  <tr>
-    <td><img src="docs/media/demo-1.gif" alt="Warm amber character splash animation" width="280"></td>
-    <td><img src="docs/media/demo-2.gif" alt="Electric violet character splash animation" width="280"></td>
-    <td><img src="docs/media/demo-3.gif" alt="Celestial wings character splash animation" width="280"></td>
-  </tr>
-  <tr>
-    <td align="center"><a href="https://github.com/ShuaixinHuang/agent-splash-bot/blob/main/1.mp4">Full recording · MP4</a></td>
-    <td align="center"><a href="https://github.com/ShuaixinHuang/agent-splash-bot/blob/main/2.mp4">Full recording · MP4</a></td>
-    <td align="center"><a href="https://github.com/ShuaixinHuang/agent-splash-bot/blob/main/3.mp4">Full recording · MP4</a></td>
-  </tr>
-</table>
+<p align="center">
+  <img src="docs/preview.png" alt="Aurora Boot preview with a teal orbit and flowing waves on a dark background" width="900">
+</p>
 
-The previews above loop automatically. Open a full recording for the original resolution and any included audio.
+Aurora Boot draws three themes in real time. After [installation](#quick-start), run `aurora-boot --demo --theme aurora` for the preview above. Replace `aurora` with `ember` or `orbit` to try the other themes without tracking any windows.
 
-> **Showcase and release:** These maintainer-provided recordings show character-based visual concepts. The v0.2.0 Python package renders procedural Aurora, Ember, and Orbit effects; character artwork, video, and audio are not bundled with the application.
+**Animation credits.** The character animations in the earlier recordings came from [wynneceles/ai-boot-animations](https://github.com/wynneceles/ai-boot-animations). Storyboarding, motion design and editing by wynneceles, who licenses their contributions under [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/). Those recordings and GIF excerpts do not show Aurora Boot output. They are outside the scope of this project's Unlicense and are absent from the application.
 
 ## Features
 
